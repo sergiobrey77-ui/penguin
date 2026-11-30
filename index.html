@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penguin — Meet Anonymously. Reveal When You Click.</title>
+  <meta name="description" content="Penguin is the private anonymous chat and voice call app for Android. Match instantly, talk freely behind a Penguin persona, and mutually reveal profiles after 10 messages or 1 minute." />
+  <meta name="theme-color" content="#0A0A0F" />
+  <meta property="og:title" content="Penguin — Meet Anonymously. Reveal When You Click." />
+  <meta property="og:description" content="Instant anonymous chat & free 8-minute daily voice calls wrapped in dark purple liquid glass. Download the Android APK." />
+  <meta property="og:image" content="assets/penguin-logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/penguin-logo.png" />
+  <link rel="apple-touch-icon" href="assets/penguin-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient atmosphere + fine grid (zero neon clutter) -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Floating Liquid-Glass Navigation -->
+  <header class="nav-wrap" id="navbar">
+    <nav class="nav-pill" aria-label="Primary">
+      <a href="#top" class="nav-brand">
+        <img src="assets/penguin-logo.png" alt="Penguin logo" class="nav-logo" />
+        <span class="nav-brand-name">Penguin</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works">How it works</a>
+        <a href="#features" class="nav-link" data-section="features">Features</a>
+        <a href="#privacy" class="nav-link" data-section="privacy">Privacy</a>
+        <a href="#download" class="nav-link" data-section="download">Download</a>
+        <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/sergiobrey77-ui/penguin" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="GitHub Repository" title="View on GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+        <a href="#download" class="btn btn-sm btn-primary magnetic">
+          <span>Get APK</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/>
+          </svg>
+        </a>
+        <button class="nav-mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <div class="nav-progress" id="navProgress"></div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#how-it-works" class="mobile-link">How it works</a>
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="#privacy" class="mobile-link">Privacy</a>
+      <a href="#download" class="mobile-link">Download APK</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="https://github.com/sergiobrey77-ui/penguin" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-link-muted">GitHub Repository ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal" style="--delay: 0ms">
+            <span class="pulse-dot"></span>
+            <span id="heroReleaseTag">v1.0.0 · Android APK</span>
+            <span class="eyebrow-sep">·</span>
+            <span>Free &amp; Private</span>
+          </div>
+
+          <h1 class="hero-title reveal" style="--delay: 80ms">
+            Meet someone real.<br />
+            <span class="text-gradient">Stay anonymous first.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal" style="--delay: 160ms">
+            Start every conversation without profiles, filters, or pressure. Match instantly by chat or live voice, talk behind a Penguin persona, and mutually reveal when the vibe is real.
+          </p>
+
+          <div class="hero-cta reveal" style="--delay: 240ms">
+            <a href="#download" class="btn btn-lg btn-primary magnetic js-apk-download">
+              <span class="btn-sheen" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v13m0 0-5-5m5 5 5-5M4 20h16"/>
+              </svg>
+              <span>Download Android APK</span>
+            </a>
+
+            <a href="#how-it-works" class="btn btn-lg btn-glass magnetic">
+              <span>How Penguin Works</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal" style="--delay: 320ms">
+            <div class="metric-item">
+              <span class="metric-value">10 msgs</span>
+              <span class="metric-label">Mutual reveal unlock</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">8 min / day</span>
+              <span class="metric-label">Free anonymous voice</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Your privacy control</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Penguin App Phone Simulator -->
+        <div class="hero-stage reveal" style="--delay: 140ms">
+          <div class="floating-badge badge-top-left" aria-hidden="true">
+            <span class="badge-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            </span>
+            <div>
+              <strong>Instant Search</strong>
+              <span>Tap penguin to try live</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom-right" aria-hidden="true">
+            <span class="badge-icon badge-icon-green">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </span>
+            <div>
+              <strong>Mutual Reveal</strong>
+              <span>Zero forced exposure</span>
+            </div>
+          </div>
+
+          <div class="phone-perspective" id="phoneTilt">
+            <div class="phone-frame">
+              <div class="phone-punchhole" aria-hidden="true"></div>
+              <div class="phone-statusbar">
+                <span>18:48</span>
+                <div class="phone-status-icons">
+                  <span>5G</span>
+                  <span class="battery-pill"><i></i></span>
+                </div>
+              </div>
+
+              <!-- Live Screen Views -->
+              <div class="phone-screen">
+                <!-- TAB 0: SEARCH (Matches real minimal Search tab) -->
+                <div class="app-view is-active" data-phone-view="search">
+                  <div class="app-mode-pill" role="tablist" aria-label="Search mode">
+                    <button class="app-mode-btn is-active" data-mode="chat" type="button">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                      <span>Chat</span>
+                    </button>
+                    <button class="app-mode-btn" data-mode="voice" type="button">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                      <span>Voice</span>
+                    </button>
+                  </div>
+
+                  <div class="app-quota-pill" id="phoneQuotaPill" hidden>
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>08:00 left today</span>
+                  </div>
+
+                  <div class="app-orb-stage">
+                    <div class="orb-rings" id="phoneOrbRings" aria-hidden="true">
+                      <span class="orb-ring r1"></span>
+                      <span class="orb-ring r2"></span>
+                    </div>
+                    <button class="app-penguin-btn" id="phoneSearchBtn" type="button" aria-label="Try interactive Penguin search">
+                      <img src="assets/penguin-logo.png" alt="Start Penguin Search" />
+                    </button>
+                  </div>
+
+                  <!-- Live Match Toast Banner (slides down just like PenguinBanner) -->
+                  <div class="phone-banner" id="phoneMatchBanner" aria-live="polite">
+                    <span class="phone-banner-dot"></span>
+                    <span id="phoneBannerText">Matched with Adélie Penguin!</span>
+                  </div>
+                </div>
+
+                <!-- TAB 1: CHATS -->
+                <div class="app-view" data-phone-view="chats">
+                  <div class="app-search-glass">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <span>Search chats...</span>
+                  </div>
+
+                  <div class="app-chat-list">
+                    <div class="app-chat-row is-highlight">
+                      <img src="assets/penguin-logo.png" alt="Penguin" class="chat-ava" />
+                      <div class="chat-meta">
+                        <div class="chat-top">
+                          <strong>Penguin</strong>
+                          <span>now</span>
+                        </div>
+                        <p>Welcome to Penguin! Tap Search to meet someone new.</p>
+                      </div>
+                      <span class="chat-unread">1</span>
+                    </div>
+
+                    <div class="app-chat-row">
+                      <div class="chat-ava chat-ava-grad-1">A</div>
+                      <div class="chat-meta">
+                        <div class="chat-top">
+                          <strong>Alex</strong>
+                          <span>2m</span>
+                        </div>
+                        <p class="chat-typing">typing...</p>
+                      </div>
+                    </div>
+
+                    <div class="app-chat-row">
+                      <div class="chat-ava chat-ava-grad-2">M</div>
+                      <div class="chat-meta">
+                        <div class="chat-top">
+                          <strong>Maya</strong>
+                          <span>14m</span>
+                        </div>
+                        <p>🎤 Voice message (0:18)</p>
+                      </div>
+                      <span class="chat-unread">2</span>
+                    </div>
+
+                    <div class="app-chat-row">
+                      <div class="chat-ava chat-ava-grad-3">K</div>
+                      <div class="chat-meta">
+                        <div class="chat-top">
+                          <strong>Kai</strong>
+                          <span>1h</span>
+                        </div>
+                        <p>Glad we revealed profiles haha</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: PROFILE (Mini interactive Telegram hero toggle) -->
+                <div class="app-view" data-phone-view="profile">
+                  <div class="mini-profile" id="miniProfile">
+                    <button class="mini-hero-toggle" id="miniHeroToggle" type="button" title="Toggle full-bleed hero view">
+                      <div class="mini-ava">
+                        <span>B</span>
+                      </div>
+                      <div class="mini-name-block">
+                        <strong>Brey</strong>
+                        <span>online</span>
+                      </div>
+                    </button>
+
+                    <div class="mini-action-row">
+                      <div class="mini-action-tile">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span>Set Photo</span>
+                      </div>
+                      <div class="mini-action-tile">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                        <span>Edit Info</span>
+                      </div>
+                      <div class="mini-action-tile">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                        <span>Settings</span>
+                      </div>
+                    </div>
+
+                    <div class="mini-info-card">
+                      <div>
+                        <strong>22 years · Male</strong>
+                        <span>About</span>
+                      </div>
+                    </div>
+
+                    <div class="mini-interests">
+                      <span class="mini-chip">Music 🎵</span>
+                      <span class="mini-chip">Tech 💻</span>
+                      <span class="mini-chip">Travel ✈️</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LIVE MATCHED CHAT OVERLAY (Triggered when tapping Penguin in Search!) -->
+                <div class="app-view app-match-room" data-phone-view="room">
+                  <div class="room-header">
+                    <button class="room-back" id="phoneRoomBack" type="button" aria-label="Back to Search">‹</button>
+                    <div class="room-pill">
+                      <div class="room-ava">🐧</div>
+                      <div>
+                        <strong>Adélie Penguin</strong>
+                        <span>Anonymous · <b id="phoneMsgCount">7</b>/10 to reveal</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="room-progress">
+                    <div class="room-progress-bar" id="phoneRevealBar" style="width: 70%"></div>
+                  </div>
+
+                  <div class="room-messages" id="phoneRoomMessages">
+                    <div class="msg msg-in">Hey! What music are you into right now?</div>
+                    <div class="msg msg-out">Mostly late-night synth &amp; lo-fi beats 🎧</div>
+                    <div class="msg msg-in">No way, same! Send me your top track</div>
+                  </div>
+
+                  <div class="room-composer">
+                    <span class="room-placeholder">Tap Send to hit 10/10...</span>
+                    <button class="room-send" id="phoneSimSend" type="button" aria-label="Simulate sending message">↑</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Frosted Bottom Nav (Matches real HomeScreen nav bar) -->
+              <div class="phone-nav" id="phoneNav">
+                <button class="phone-nav-item is-active" data-phone-tab="search" type="button">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+                  <span>Search</span>
+                </button>
+                <button class="phone-nav-item" data-phone-tab="chats" type="button">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                  <span>Chats</span>
+                  <i class="nav-mini-badge">3</i>
+                </button>
+                <button class="phone-nav-item" data-phone-tab="profile" type="button">
+                  <span class="phone-nav-ava">B</span>
+                  <span>Profile</span>
+                </button>
+              </div>
+              <div class="phone-home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW PENGUIN WORKS ==================== -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">HOW IT WORKS</span>
+          <h2 class="section-title">From stranger to friend<br />in four effortless beats.</h2>
+          <p class="section-desc">No swiping fatigue, no public follower counts, no fake bios. Just genuine conversation first — identity second.</p>
+        </div>
+
+        <div class="story-layout">
+          <div class="story-steps" role="tablist" aria-label="How Penguin works steps">
+            <button class="story-step is-active reveal" data-step="0" role="tab" aria-selected="true" type="button">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <h3>Tap Search — Chat or Voice</h3>
+                <p>Switch cleanly between Text Chat and Live Voice. Tap the center Penguin circle to match instantly within your preferred age range.</p>
+              </div>
+            </button>
+
+            <button class="story-step reveal" data-step="1" role="tab" aria-selected="false" type="button">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <h3>Talk freely behind a Penguin persona</h3>
+                <p>Both sides stay completely anonymous — masked as a Gentoo, Emperor, or Adélie Penguin so you can be yourself with zero social pressure.</p>
+              </div>
+            </button>
+
+            <button class="story-step reveal" data-step="2" role="tab" aria-selected="false" type="button">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <h3>Reach 10 messages or 1 minute</h3>
+                <p>Once you hit 10 chat messages — or talk for 1 full minute on a voice call — the mutual Add Friend reveal unlocks for both of you.</p>
+              </div>
+            </button>
+
+            <button class="story-step reveal" data-step="3" role="tab" aria-selected="false" type="button">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <h3>Mutually reveal &amp; keep chatting</h3>
+                <p>Only if both people agree do real profiles and photos unlock. Continue messaging anytime with voice notes, photos, replies, and sleek profiles.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Animated Story Visual Stage -->
+          <div class="story-stage glass-card spotlight-card reveal">
+            <div class="story-stage-inner">
+              <!-- Slide 0 -->
+              <div class="story-panel is-active" data-panel="0">
+                <div class="stage-chip">Step 01 · Instant Matchmaking</div>
+                <div class="stage-visual stage-search-vis">
+                  <div class="vis-pill-toggle">
+                    <span class="active">Chat</span>
+                    <span>Voice</span>
+                  </div>
+                  <div class="vis-orb-wrap">
+                    <span class="vis-ring v1"></span>
+                    <span class="vis-ring v2"></span>
+                    <img src="assets/penguin-logo.png" alt="Penguin Search" class="vis-orb-img" />
+                  </div>
+                  <div class="vis-caption">Matches your age preferences automatically</div>
+                </div>
+              </div>
+
+              <!-- Slide 1 -->
+              <div class="story-panel" data-panel="1">
+                <div class="stage-chip">Step 02 · Masked Identity</div>
+                <div class="stage-visual stage-persona-vis">
+                  <div class="persona-pair">
+                    <div class="persona-card">
+                      <div class="persona-icon">🐧</div>
+                      <strong>Emperor Penguin</strong>
+                      <span>You · Masked</span>
+                    </div>
+                    <div class="persona-link" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="persona-card">
+                      <div class="persona-icon">🐧</div>
+                      <strong>Gentoo Penguin</strong>
+                      <span>Match · Masked</span>
+                    </div>
+                  </div>
+                  <div class="vis-caption">Real names &amp; photos stay completely hidden until both agree</div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="story-panel" data-panel="2">
+                <div class="stage-chip">Step 03 · Mutual Unlock</div>
+                <div class="stage-visual stage-reveal-vis">
+                  <div class="reveal-meter-card">
+                    <div class="reveal-meter-top">
+                      <span>⚡ 10 / 10 Messages Reached</span>
+                      <strong>Ready!</strong>
+                    </div>
+                    <div class="reveal-track">
+                      <div class="reveal-fill"></div>
+                    </div>
+                    <div class="reveal-actions">
+                      <span class="reveal-pill-yes">✓ You accepted</span>
+                      <span class="reveal-pill-yes">✓ Match accepted</span>
+                    </div>
+                  </div>
+                  <div class="vis-caption">Or talk 1 minute in Voice mode to unlock the exact same prompt</div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="story-panel" data-panel="3">
+                <div class="stage-chip">Step 04 · Real Friends</div>
+                <div class="stage-visual stage-friends-vis">
+                  <div class="bubble-showcase">
+                    <div class="sc-bubble sc-in">Whoa, glad we actually matched!</div>
+                    <div class="sc-bubble sc-out">Right?? Best random conversation all week</div>
+                    <div class="sc-bubble sc-voice">
+                      <span class="sc-play">▶</span>
+                      <span class="sc-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="sc-dur">0:14</span>
+                    </div>
+                  </div>
+                  <div class="vis-caption">Snappy frosted-glass chats, voice notes &amp; gallery photos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO FEATURES ==================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">DESIGNED DIFFERENTLY</span>
+          <h2 class="section-title">Crafted with liquid glass.<br />Engineered to feel effortless.</h2>
+          <p class="section-desc">Every animation, sound wave, and swipe was built for 120Hz responsiveness in Penguin's signature dark purple palette.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 (Wide): Anonymous Voice Calls -->
+          <article class="bento-card bento-wide glass-card spotlight-card reveal">
+            <div class="bento-top">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+              </div>
+              <span class="bento-badge">8 MIN FREE DAILY</span>
+            </div>
+            <h3>Crystal-Clear Anonymous Voice</h3>
+            <p>Switch Search to Voice for real-time low-latency anonymous calls. Minimize the call bar while browsing, talk for 1 minute to unlock friend reveal, and enjoy 8 fresh minutes every day.</p>
+            <div class="bento-widget voice-wave-box" aria-hidden="true">
+              <div class="voice-status">
+                <span class="live-dot"></span>
+                <span>Anonymous Voice Call</span>
+              </div>
+              <div class="waveform-live">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="voice-timer">07:42</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Liquid-Glass Chat & Voice Notes -->
+          <article class="bento-card glass-card spotlight-card reveal">
+            <div class="bento-top">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              </div>
+            </div>
+            <h3>Snappy Frosted Messaging</h3>
+            <p>Optimistic instant sends, swipe-to-reply, glitch-free voice notes, photo sharing, and live typing indicators under frosted dark-purple glass bars.</p>
+            <div class="bento-widget mini-bubbles" aria-hidden="true">
+              <div class="mb mb-in">That voice note was hilarious 😂</div>
+              <div class="mb mb-out">Wait till you hear the rest ✓✓</div>
+            </div>
+          </article>
+
+          <!-- Card 3: Fluid 120Hz Profile -->
+          <article class="bento-card glass-card spotlight-card reveal">
+            <div class="bento-top">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              </div>
+            </div>
+            <h3>Physics-Driven Profiles</h3>
+            <p>Pull down to lock your full-bleed hero photo with tactile detent haptics, scroll up to morph into the punch-hole bar, curate up to 5 gallery photos, and showcase your interests.</p>
+            <div class="bento-widget pill-row-demo" aria-hidden="true">
+              <span>Photography 📸</span>
+              <span>Music 🎵</span>
+              <span>Gaming 🎮</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (Wide): Smart Preferences & Push -->
+          <article class="bento-card bento-wide glass-card spotlight-card reveal">
+            <div class="bento-top">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
+              </div>
+              <span class="bento-badge">REAL-TIME SYNC</span>
+            </div>
+            <h3>Tailored Match Preferences &amp; Instant Alerts</h3>
+            <p>Dial in your exact age range, control online status and read receipts, and receive instant background push alerts when friends reply or a voice call connects.</p>
+            <div class="bento-widget pref-preview" aria-hidden="true">
+              <div class="pref-slider-row">
+                <span>Preferred Age</span>
+                <strong>18 – 28</strong>
+              </div>
+              <div class="pref-track">
+                <span class="pref-fill"></span>
+                <span class="pref-thumb t1"></span>
+                <span class="pref-thumb t2"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRIVACY & SAFETY ==================== -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-shell glass-card spotlight-card reveal">
+          <div class="privacy-copy">
+            <span class="section-tag">PRIVACY BY DESIGN</span>
+            <h2 class="section-title">What's yours stays yours.<br />What's theirs stays protected.</h2>
+            <p class="section-desc">Penguin borrows WhatsApp's cleanest privacy rule: take screenshots freely on your own profile and your own chats, while other people's profiles and photos stay locked against screenshots at the OS level.</p>
+
+            <ul class="privacy-list">
+              <li>
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>WhatsApp-Style Screenshot Protection</strong>
+                  <p>Hardware <code>FLAG_SECURE</code> automatically protects other users' profiles, avatars, and gallery photos.</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>Incognito &amp; Read Receipt Toggles</strong>
+                  <p>Hide your online status, last seen timestamp, or read receipts anytime from Privacy Settings.</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>One-Tap Block &amp; Report</strong>
+                  <p>Blocking immediately cuts off messaging, removes them from your list, and prevents future Search rematches.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="privacy-visual">
+            <div class="shield-card">
+              <div class="shield-header">
+                <span class="shield-pulse"></span>
+                <span>Privacy Guard Active</span>
+              </div>
+              <div class="shield-row shield-allow">
+                <div class="shield-row-left">
+                  <span class="shield-dot green"></span>
+                  <div>
+                    <strong>Your Profile &amp; Chats</strong>
+                    <span>On your device</span>
+                  </div>
+                </div>
+                <span class="shield-pill allow">Allowed</span>
+              </div>
+              <div class="shield-row shield-block">
+                <div class="shield-row-left">
+                  <span class="shield-dot purple"></span>
+                  <div>
+                    <strong>Other Users' Profiles</strong>
+                    <span>Photos &amp; full-screen viewer</span>
+                  </div>
+                </div>
+                <span class="shield-pill block">🔒 Protected</span>
+              </div>
+              <div class="shield-row shield-block">
+                <div class="shield-row-left">
+                  <span class="shield-dot purple"></span>
+                  <div>
+                    <strong>Anonymous Identity</strong>
+                    <span>Masked until mutual reveal</span>
+                  </div>
+                </div>
+                <span class="shield-pill block">🔒 Private</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOWNLOAD APK HUB ==================== -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-card glass-card spotlight-card reveal">
+          <div class="download-left">
+            <div class="download-brand">
+              <img src="assets/penguin-logo.png" alt="Penguin App Icon" class="download-icon" />
+              <div>
+                <span class="section-tag">ANDROID DIRECT DOWNLOAD</span>
+                <h2>Download Penguin APK</h2>
+              </div>
+            </div>
+
+            <p class="download-lead">
+              Get the latest Android build straight from GitHub Releases — fast, lightweight, ad-free, and ready to install in seconds.
+            </p>
+
+            <div class="release-meta" id="releaseMeta">
+              <div class="meta-pill">
+                <span class="meta-label">Version</span>
+                <strong id="metaVersion">v1.0.0</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Platform</span>
+                <strong>Android 8.0+</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Package</span>
+                <strong id="metaSize">APK Release</strong>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-label">Updated</span>
+                <strong id="metaDate">Latest Build</strong>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <a href="https://github.com/sergiobrey77-ui/penguin/releases" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary magnetic js-apk-download" id="primaryDownloadBtn">
+                <span class="btn-sheen" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+                <span id="primaryDownloadLabel">Download Penguin APK</span>
+              </a>
+
+              <button type="button" class="btn btn-lg btn-glass magnetic" id="openQrBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+                <span>Scan on Phone</span>
+              </button>
+
+              <a href="https://github.com/sergiobrey77-ui/penguin/releases" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-ghost">
+                All Releases ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="download-right">
+            <h3 class="install-title">Install in 3 quick steps</h3>
+            <ol class="install-steps">
+              <li>
+                <span class="install-num">1</span>
+                <div>
+                  <strong>Download the APK</strong>
+                  <p>Tap <em>Download Penguin APK</em> on your Android device (or scan the QR code from desktop).</p>
+                </div>
+              </li>
+                <li>
+                <span class="install-num">2</span>
+                <div>
+                  <strong>Allow app installs</strong>
+                  <p>Tap the downloaded <code>penguin.apk</code> file and allow <em>Install unknown apps</em> if Android asks.</p>
+                </div>
+              </li>
+              <li>
+                <span class="install-num">3</span>
+                <div>
+                  <strong>Launch &amp; start searching</strong>
+                  <p>Create your account, verify your email, and tap the Penguin button to meet someone new.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <span class="section-tag">QUESTIONS</span>
+          <h2 class="section-title">Everything you should know.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass-card reveal">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How does anonymous matching actually work?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                Tap the Penguin circle on the Search tab in either Chat or Voice mode. Penguin pairs you with someone who fits your saved age preferences. Neither of you sees real names or photos until you hit 10 messages (or 1 minute in a voice call) and both tap Add Friend.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card reveal">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Are anonymous voice calls really free?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                Yes — every user gets 8 free minutes of real-time anonymous voice calling every day, resetting daily. Text chat, voice notes, and friend messaging are completely unlimited.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card reveal">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can I keep my profile and online status private?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                Absolutely. Open Settings → Privacy to enable Incognito Mode (hides your online status and last seen), toggle read receipts, or manage blocked contacts. Other users are also blocked from taking screenshots of your profile and gallery photos.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card reveal">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Why does Android show a prompt when installing the APK?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                Android always asks permission the first time you install an APK directly outside Google Play. Penguin APKs are built cleanly by GitHub Actions directly from our repository so you always get the latest release build.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card reveal">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How do I report a bug or reach support?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                You can reach the Penguin team anytime at <a href="mailto:penguin4ug@gmail.com">penguin4ug@gmail.com</a> or open an issue directly on our <a href="https://github.com/sergiobrey77-ui/penguin/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/penguin-logo.png" alt="Penguin" class="footer-logo" />
+        <div>
+          <strong>Penguin</strong>
+          <p>Genuine conversations without the noise.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/sergiobrey77-ui/penguin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/sergiobrey77-ui/penguin/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="mailto:penguin4ug@gmail.com">Support</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="yearNow">2026</span> Penguin App</span>
+      <span>Built for Android · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- ==================== QR DOWNLOAD MODAL ==================== -->
+  <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close modal">✕</button>
+      <div class="modal-head">
+        <img src="assets/penguin-logo.png" alt="Penguin" class="modal-logo" />
+        <h3 id="qrModalTitle">Scan with your Android phone</h3>
+        <p>Point your phone camera here to open the Penguin APK download immediately.</p>
+      </div>
+      <div class="qr-frame">
+        <img id="qrCodeImg" alt="QR Code to download Penguin APK" width="208" height="208" />
+      </div>
+      <div class="modal-url-box">
+        <code id="qrTargetUrl">https://github.com/sergiobrey77-ui/penguin/releases</code>
+        <button class="copy-btn" id="copyUrlBtn" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
