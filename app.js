@@ -333,12 +333,13 @@
       if (!Array.isArray(releases) || releases.length === 0) return;
 
       const latest = releases[0];
-      const tag = latest.tag_name || "v1.0.0";
+      const tag = latest.tag_name || "v0.1.0-alpha";
+      const isAlpha = Boolean(latest.prerelease) || /alpha|beta|test/i.test(tag);
       const apkAsset = Array.isArray(latest.assets)
         ? latest.assets.find((a) => String(a.name || "").toLowerCase().endsWith(".apk"))
         : null;
 
-      if (tagEl) tagEl.textContent = `${tag} · Android APK`;
+      if (tagEl) tagEl.textContent = `${tag} · ${isAlpha ? "Android Alpha APK" : "Android APK"}`;
       if (verEl) verEl.textContent = tag;
 
       if (latest.published_at && dateEl) {
@@ -356,7 +357,11 @@
           sizeEl.textContent = `${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB`;
         }
         if (primaryBtn) primaryBtn.href = latestApkUrl;
-        if (primaryLabel) primaryLabel.textContent = `Download ${tag} APK`;
+        if (primaryLabel) {
+          primaryLabel.textContent = isAlpha
+            ? `Download Alpha (${tag})`
+            : `Download ${tag} APK`;
+        }
         document.querySelectorAll(".js-apk-download").forEach((el) => {
           if (el.id !== "primaryDownloadBtn") el.href = "#download";
         });
