@@ -1194,7 +1194,9 @@
     $('login-form').addEventListener('submit', handleLogin);
     $('toggle-password').addEventListener('click', () => {
       const inp = $('login-password');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
+      const reveal = inp.type === 'password';
+      inp.type = reveal ? 'text' : 'password';
+      $('toggle-password').setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
     });
 
     $('btn-logout').addEventListener('click', handleLogout);

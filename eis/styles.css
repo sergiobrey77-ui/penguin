@@ -305,7 +305,13 @@ code {
 .auth-links {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   font-size: 12.5px;
+}
+
+.auth-links a {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
