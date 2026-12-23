@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting to Penguin…</title>
+  <link rel="canonical" href="https://penguin-app.github.io/" />
+  <meta http-equiv="refresh" content="0; url=https://penguin-app.github.io/" />
+  <script>
+    (function () {
+      var subPath = window.location.pathname.replace(/^\/penguin\/?/, "/");
+      window.location.replace("https://penguin-app.github.io" + subPath + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body style="background:#07070C;color:#fff;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+  <a href="https://penguin-app.github.io/" style="color:#a78bfa">Continue to Penguin →</a>
+</body>
+</html>
